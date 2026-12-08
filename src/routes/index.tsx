@@ -1,23 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight, Plus, MapPin, Camera, ListChecks, Users, ShieldCheck, MoveUpRight, Construction, Trash2, Droplets, Lightbulb, Footprints, Building2 } from 'lucide-react';
+import { head, publicIssuesOptions, categories } from '@/lib/civic';
+import { ConnectionNote, StatCards, EmptyIssues, IssueCards } from '@/components/civic-ui';
+import neighborhood from '@/assets/civic-neighborhood.asset.json';
+export const Route = createFileRoute('/')({head:()=>head('A better neighborhood starts here'),loader:({context})=>context.queryClient.ensureQueryData(publicIssuesOptions()),component:Index});
+function Index(){const {data}=useSuspenseQuery(publicIssuesOptions());const icons=[Construction,Trash2,Droplets,Droplets,Lightbulb,Footprints,Building2,MapPin];return <><div className="page-heading overview-heading"><div><div className="eyebrow"><span className="live-dot"/>THE PLACE WE CALL HOME</div><h1>A better neighborhood starts here.</h1><p>Small actions, shared voices, stronger communities.</p></div><Link to="/report" className="button primary"><Plus size={17}/>Report an issue</Link></div><section className="welcome-banner"><img src={neighborhood.url} width="1536" height="1024" fetchPriority="high" alt="An illustrated neighborhood with homes, green spaces, and a blue location pin"/><div className="banner-copy"><span className="banner-label"><Users size={14}/>TOGETHER, WE MAKE A DIFFERENCE</span><h2>See something?<br/>Say something.<br/><span>Change something.</span></h2><p>From a pothole to a broken streetlight,<br/>your report is the first step to a better place.</p><div className="banner-actions"><Link to="/report" className="button primary">Report an issue <ArrowRight size={16}/></Link><Link to="/explore" className="banner-secondary">Explore your community <ArrowUpRightIcon/></Link></div><div className="banner-note"><ShieldCheck size={14}/>Your voice matters. Every report counts.</div></div></section><div className="section-heading"><h2>Our community, at a glance</h2><span className="section-caption"><span className="live-dot"/>{data.connected?'Community report activity':'Ready for your community'}</span></div><StatCards issues={data.complaints} connected={data.connected}/><div className="content-columns"><section className="panel recent-panel"><div className="panel-heading"><div><h2>Latest in your neighborhood</h2><p>Local issues. Real impact.</p></div><Link className="text-link" to="/explore">View all <ArrowRight size={14}/></Link></div>{data.complaints.length?<IssueCards issues={data.complaints.slice(0,3)}/>:<EmptyIssues/>}{!data.connected&&<ConnectionNote error={data.error}/>}</section><section className="panel how-panel"><div className="panel-heading"><div><h2>From report to resolution</h2><p>A little effort goes a long way.</p></div></div>{[{Icon:Camera,title:'Spot it. Report it.',text:'Add a photo, a few details, and the location.'},{Icon:ListChecks,title:'Stay in the loop.',text:'Track your report as it moves forward.'},{Icon:Users,title:'Make a difference.',text:'Support local issues. Build a better community.'}].map(({Icon,title,text},i)=><div className="how-step" key={title}><span className="step-icon"><Icon size={19}/><i>{i+1}</i></span><div><h3>{title}</h3><p>{text}</p></div></div>)}<Link to="/about" className="how-link">Learn how it works <MoveUpRight size={14}/></Link></section></div><section className="category-section"><div className="section-heading"><div><h2>What needs a little attention?</h2><p className="section-description">Whatever the issue, let’s bring it to light.</p></div><Link to="/explore" className="text-link">Explore categories <ArrowRight size={14}/></Link></div><div className="category-grid">{categories.slice(0,6).map((category,i)=>{const Icon=icons[i] || MapPin;return <Link to="/explore" search={{category}} key={category} className="category-card"><span className={`category-icon category-tone-${i}`}><Icon size={23}/></span><h3>{['Roads & potholes','Garbage & waste','Water leakage','Drainage & sewage','Streetlights','Footpaths'][i]}</h3><span>Explore issues <ArrowRight size={12}/></span></Link>;})}</div></section><section className="bottom-callout"><span className="bottom-icon"><Users size={23}/></span><div><h3>A community that cares, is a community that grows.</h3><p>You don’t need to do everything. Just start with one report.</p></div><Link to="/report" className="button secondary">Be part of the change <ArrowRight size={15}/></Link></section></>;}
+function ArrowUpRightIcon(){return <MoveUpRight size={15}/>;}

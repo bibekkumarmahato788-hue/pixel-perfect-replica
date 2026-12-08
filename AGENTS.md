@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CivicConnect architecture
+- Keep the website on TanStack Start with one file route per page; shared navigation lives in AppShell at the root so public pages have consistent navigation.
+- Firebase Authentication owns citizen sessions; Flask verifies every protected API bearer and derives roles from trusted Firebase custom claims, never browser input.
+- Keep service code under backend/ and Firebase rules under firebase/; Flask requires separate hosting because the app deployment is a Worker.
+- Public data is loaded through TanStack Query; unavailable services produce an explicit disconnected state, never mock reports or statistics.
+- Semantic Liquid Glass tokens live in styles.css; browser-only maps dynamically import Leaflet and use its native wheel/pinch handling.
