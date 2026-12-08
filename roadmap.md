@@ -1,6 +1,5 @@
 # CivicConnect
-- [ ] Create polished public overview, explore, tracking and community map pages.
-- [ ] Implement citizen authentication, reporting, dashboard, profile and notifications.
-- [ ] Implement secure Lovable Cloud service, administration, voting and status history.
-- [ ] Connect Google Drive according to owner’s chosen use (awaiting their answer).
-- [ ] Add service security rules, tests and setup documentation; check desktop and mobile.
+- [x] Public overview, explore, tracking, community map and about pages.
+- [x] Citizen sign-in, reporting, dashboard, profile and notifications.
+- [x] Administration, voting, status history and Google Drive photographs.
+- [ ] Make the owner an administrator (waits on the owner signing in once and sharing their sign-in email).

@@ -31,7 +31,9 @@ use the editor.
 
 ## CivicConnect architecture
 - Keep the website on TanStack Start with one file route per page; shared navigation lives in AppShell at the root so public pages have consistent navigation.
-- Firebase Authentication owns citizen sessions; Flask verifies every protected API bearer and derives roles from trusted Firebase custom claims, never browser input.
-- Keep service code under backend/ and Firebase rules under firebase/; Flask requires separate hosting because the app deployment is a Worker.
-- Public data is loaded through TanStack Query; unavailable services produce an explicit disconnected state, never mock reports or statistics.
+- Lovable Auth owns sessions; Lovable Cloud stores data. Lovable Auth ids are stored as text user_id columns compared with auth.uid()::text.
+- Roles live in user_roles and are checked with has_role in RLS, SECURITY DEFINER RPCs and server functions; never trust browser input.
+- Status changes, voting and suspensions go through SQL RPCs so history, counts and notifications change atomically.
+- Report photographs are stored in the owner's Google Drive via the connector gateway; browsers load them only through /api/public/photos/$id, which serves files referenced by non-rejected reports.
+- Public data loads through TanStack Query; signed-in data uses requireSupabaseAuth server functions called from components. Never show mock reports or statistics.
 - Semantic Liquid Glass tokens live in styles.css; browser-only maps dynamically import Leaflet and use its native wheel/pinch handling.

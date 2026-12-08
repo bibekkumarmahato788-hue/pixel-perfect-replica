@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796746264851,
+      "tag": "0000_civicconnect_core",
+      "breakpoints": true
+    }
+  ]
 }
